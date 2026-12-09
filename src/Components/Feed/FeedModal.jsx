@@ -12,7 +12,7 @@ const FeedModal = ({ photo, setModalPhoto }) => {
   React.useEffect(() => {
     async function fetchPhoto() {
       const { url, options } = PHOTO_GET(photo.id);
-      const { response, json } = await request(url, options);
+      await request(url, options);
     }
     fetchPhoto();
   }, [photo, request]);
