@@ -1,5 +1,5 @@
 import React from "react";
-import { UserContext } from "../../UserContext";
+import { UserContext } from "../../Context/UserContext.js";
 import { Navigate } from "react-router-dom";
 
 const ProtectedRoute = ({ children }) => {

@@ -1,6 +1,6 @@
 import React from "react";
 import { NavLink, useLocation, useNavigate } from "react-router-dom";
-import { UserContext } from "../../UserContext";
+import { UserContext } from "../../Context/UserContext";
 import MinhasFotos from "../../Assets/feed.svg?react";
 import Estatisticas from "../../Assets/estatisticas.svg?react";
 import AdicionarFoto from "../../Assets/adicionar.svg?react";
@@ -10,7 +10,7 @@ import useMedia from "../../Hooks/useMedia";
 
 const UserHeaderNav = () => {
   const { userLogout } = React.useContext(UserContext);
-  const mobile = useMedia('(max-width: 40rem)');
+  const mobile = useMedia("(max-width: 40rem)");
   const [mobileMenu, setMobileMenu] = React.useState(false);
   const navigate = useNavigate();
 
@@ -19,17 +19,27 @@ const UserHeaderNav = () => {
     navigate("/login");
   }
 
-  const {pathname} = useLocation();
+  const { pathname } = useLocation();
 
   React.useEffect(() => {
     setMobileMenu(false);
-  }, [pathname])
+  }, [pathname]);
 
   return (
     <>
-      {mobile && <button aria-label="Menu" className={`${styles.mobileButton} ${mobileMenu && styles.mobileButtonActive}`} onClick={() => {setMobileMenu(!mobileMenu);}}></button>}
+      {mobile && (
+        <button
+          aria-label="Menu"
+          className={`${styles.mobileButton} ${mobileMenu && styles.mobileButtonActive}`}
+          onClick={() => {
+            setMobileMenu(!mobileMenu);
+          }}
+        ></button>
+      )}
 
-      <nav className={`${mobile ? styles.navMobile : styles.nav} ${mobileMenu && styles.navMobileActive}`}>
+      <nav
+        className={`${mobile ? styles.navMobile : styles.nav} ${mobileMenu && styles.navMobileActive}`}
+      >
         <NavLink to="/conta" end>
           <MinhasFotos />
           {mobile && "Minhas Fotos"}

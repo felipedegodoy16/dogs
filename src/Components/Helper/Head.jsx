@@ -8,7 +8,7 @@ const Head = (props) => {
       metaDescription.setAttribute("content", props.description);
     }
   }, [props]);
-  return <div>Head</div>;
+  return null;
 };
 
 export default Head;

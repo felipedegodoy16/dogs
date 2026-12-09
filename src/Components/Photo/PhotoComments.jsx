@@ -1,5 +1,5 @@
 import React from "react";
-import { UserContext } from "../../UserContext";
+import { UserContext } from "../../Context/UserContext";
 import PhotoCommentsForm from "./PhotoCommentsForm";
 import styles from "./PhotoComments.module.css";
 
