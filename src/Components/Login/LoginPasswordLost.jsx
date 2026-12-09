@@ -22,7 +22,7 @@ const LoginPasswordLost = () => {
   }
 
   return (
-    <section>
+    <section className="animeLeft">
       <Head
         title="Perdeu a Senha?"
         description="Recupere sua senha no site Dogs."
