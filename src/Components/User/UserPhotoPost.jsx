@@ -11,8 +11,8 @@ import Head from "../Helper/Head";
 
 const UserPhotoPost = () => {
   const nome = useForm();
-  const peso = useForm("number");
-  const idade = useForm("number");
+  const peso = useForm();
+  const idade = useForm();
   const [img, setImg] = React.useState({});
   const { data, loading, error, request } = useFetch();
   const navigate = useNavigate();
@@ -21,7 +21,7 @@ const UserPhotoPost = () => {
     if (data) navigate("/conta");
   }, [data, navigate]);
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
     const formData = new FormData();
     formData.append("img", img.raw);
@@ -31,7 +31,8 @@ const UserPhotoPost = () => {
 
     const token = window.localStorage.getItem("token");
     const { url, options } = PHOTO_POST(formData, token);
-    request(url, options);
+
+    await request(url, options);
   }
 
   function handleImgChange({ target }) {
@@ -44,7 +45,7 @@ const UserPhotoPost = () => {
   return (
     <section className={`${styles.photoPost} animeLeft`}>
       <Head title="Postar Foto" description="Poste uma foto no site Dogs." />
-      <form onClick={handleSubmit}>
+      <form onSubmit={handleSubmit}>
         <Input label="Nome" type="text" name="nome" {...nome} />
         <Input label="Peso" type="number" name="peso" {...peso} />
         <Input label="Idade" type="number" name="idade" {...idade} />
@@ -60,7 +61,7 @@ const UserPhotoPost = () => {
         ) : (
           <Button>Enviar</Button>
         )}
-        <Error error={error} />
+        <Error error={error && "Erro ao enviar foto."} />
       </form>
 
       <div>

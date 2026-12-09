@@ -1,7 +1,7 @@
 import React from "react";
 import { TOKEN_POST, USER_GET, TOKEN_VALIDATE_POST } from "../api.js";
 import { useNavigate } from "react-router-dom";
-import { UserContext } from "./UserContext.js";
+import { UserContext } from "./UserContext";
 
 export const UserStorage = ({ children }) => {
   const [data, setData] = React.useState(null);

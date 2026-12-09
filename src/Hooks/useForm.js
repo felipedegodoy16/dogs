@@ -13,7 +13,7 @@ const types = {
       "A senha precisa ter 1 caractere maiúsculo, 1 caractere minúsculo, 1 caractere especial e 1 dígito. Com no mínimo 8 caracteres.",
   },
   number: {
-    regex: /^\d+$/,
+    regex: /^[1-9][0-9]*$/,
     message: "Utilize apenas números.",
   },
 };
@@ -23,7 +23,7 @@ const useForm = (type) => {
   const [error, setError] = React.useState(null);
 
   function validate(value) {
-    if (!value) return true;
+    if (!value) return false;
     if (value.length === 0) {
       setError("Preencha um valor.");
       return false;

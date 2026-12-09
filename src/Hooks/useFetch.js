@@ -18,7 +18,7 @@ const useFetch = () => {
       if (!response.ok) throw new Error(json.message);
     } catch (err) {
       json = null;
-      setError(err.message);
+      setError(err);
     } finally {
       setData(json);
       setLoading(false);
