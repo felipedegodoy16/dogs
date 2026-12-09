@@ -4,7 +4,7 @@ import React from "react";
 import { GET_STATS } from "../../api";
 import Loading from "../Helper/Loading";
 import Error from "../Helper/Error";
-import UserStatsGraphs from "./UserStatsGraphs";
+const UserStatsGraphs = React.lazy(() => import("./UserStatsGraphs"));
 
 const UserStats = () => {
   const { data, loading, error, request } = useFetch(
@@ -23,13 +23,13 @@ const UserStats = () => {
   if (error) return <Error error={error} />;
   if (data)
     return (
-      <section className="container">
+      <React.Suspense fallback={<div></div>}>
         <Head
           title="Estatísticas"
           description="Estatísticas do usuário no site Dogs."
         />
         <UserStatsGraphs data={data} />
-      </section>
+      </React.Suspense>
     );
   else return null;
 };
