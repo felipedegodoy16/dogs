@@ -1,14 +1,19 @@
-import { useParams } from 'react-router-dom'
-import Feed from '../Feed/Feed'
+import { useParams } from "react-router-dom";
+import Feed from "../Feed/Feed";
+import Head from "../Helper/Head";
 
 const UserProfile = () => {
-    const { user } = useParams();
+  const { user } = useParams();
   return (
-    <section className='container mainSection'>
-        <h1 className='title'>{user}</h1>
-        <Feed user={user}/>
+    <section className="container mainSection">
+      <Head
+        title={user}
+        description={`Perfil do usuário ${user} no site Dogs.`}
+      />
+      <h1 className="title">{user}</h1>
+      <Feed user={user} />
     </section>
-  )
-}
+  );
+};
 
-export default UserProfile
+export default UserProfile;
